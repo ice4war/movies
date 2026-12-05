@@ -178,7 +178,7 @@ function closeDetails() {
       >
         <img
           :src="selectedMovie.poster"
-          :alt="`${selectedMovie.title} poster`"
+          :alt="`${selectedMovie.name} poster`"
           class="max-h-80 w-full object-cover sm:h-full sm:max-h-none"
         />
 
@@ -191,18 +191,48 @@ function closeDetails() {
                 id="details-title"
                 class="text-2xl font-bold"
               >
-                {{ selectedMovie.title }}
+                {{ selectedMovie.name }}
               </h2>
 
               <p
                 class="mt-2 text-sm text-[var(--color-muted)]"
               >
                 {{ selectedMovie.year }} ·
-                {{ selectedMovie.genre }} ·
+                {{ selectedMovie.genre.join() }} ·
                 <span class="text-[var(--color-accent)]">
                   ★ {{ selectedMovie.rating }}
                 </span>
               </p>
+              <p
+                class="mt-2 text-md text-[var(--color-muted)]"
+              >
+                {{ selectedMovie.quality }}
+              </p>
+              <a
+                :href="selectedMovie.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex my-1 font-medium items-center text-fg-brand hover:underline"
+              >
+                Go to Site
+                <svg
+                  class="w-4 h-4 ms-2 rtl:rotate-[270deg]"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M18 14v4.833A1.166 1.166 0 0 1 16.833 20H5.167A1.167 1.167 0 0 1 4 18.833V7.167A1.166 1.166 0 0 1 5.167 6h4.618m4.447-2H20v5.768m-7.889 2.121 7.778-7.778"
+                  />
+                </svg>
+              </a>
             </div>
 
             <button

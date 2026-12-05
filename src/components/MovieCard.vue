@@ -28,17 +28,24 @@ defineEmits(["show-details"]);
 
     <div class="p-3">
       <div class="flex items-start justify-between gap-2">
-        <h2 class="line-clamp-2 text-sm font-semibold leading-snug">
+        <h2
+          class="line-clamp-2 text-sm font-semibold leading-snug"
+        >
           {{ movie.name }}
         </h2>
 
-        <span class="shrink-0 text-xs text-[var(--color-accent)]">
+        <span
+          class="shrink-0 text-xs text-[var(--color-accent)]"
+        >
           ★ {{ movie.rating }}
         </span>
       </div>
 
       <p class="mt-1 text-xs text-[var(--color-muted)]">
-        {{ movie.year }} · {{ movie.genre }}
+        {{ movie.year }} ·
+      </p>
+      <p class="mt-1 text-xs text-[var(--color-muted)]">
+          {{movie.genre.join()}}
       </p>
 
       <button
