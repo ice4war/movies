@@ -1,0 +1,24 @@
+---
+import ThemeSwitcher from "./ThemeSwitcher.vue";
+---
+
+<header class="border-b border-[var(--color-border)]">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
+    <a
+      href="/"
+      class="text-xl font-black tracking-tight text-[var(--color-text)]"
+    >
+      CINE<span class="text-[var(--color-accent)]">SHELF</span>
+    </a>
+
+    <div class="flex items-center gap-4">
+      <a
+        href="#movies"
+        class="hidden text-sm text-[var(--color-muted)] hover:text-[var(--color-text)] sm:inline"
+      >
+        Browse movies
+      </a>
+      <ThemeSwitcher client:load />
+    </div>
+  </nav>
+</header>

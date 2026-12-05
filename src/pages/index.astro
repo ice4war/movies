@@ -1,0 +1,26 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import MovieExplorer from "../components/MovieExplorer.vue";
+import movies from "../data/movies.json";
+---
+
+<SiteLayout>
+  <main class="mx-auto max-w-6xl px-5 py-12">
+    <section class="mb-10 max-w-2xl">
+      <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">
+        Your next favorite film
+      </p>
+
+      <h1 class="text-4xl font-black tracking-tight text-[var(--color-text)] sm:text-6xl">
+        A shelf full of stories.
+      </h1>
+
+      <p class="mt-4 text-lg text-[var(--color-muted)]">
+        Search by title, filter by genre or year, and find
+        something worth watching.
+      </p>
+    </section>
+
+    <MovieExplorer movies={movies} client:load />
+  </main>
+</SiteLayout>

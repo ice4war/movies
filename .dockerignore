@@ -1,0 +1,7 @@
+.astro
+.github
+.vscode
+node_modules
+*.md
+.gitignore
+.git
