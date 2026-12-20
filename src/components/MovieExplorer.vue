@@ -24,18 +24,11 @@ const indexedMovies = props.movies.map((movie) => ({
   searchTitle: movie.name.trim().toLocaleLowerCase(),
 }));
 
-const genres = computed(() => [
-  "All",
-  ...new Set(
-    indexedMovies.map((movie) => movie.genre).sort(),
-  ),
-]);
-
 const years = computed(() => [
   "All",
   ...new Set(
     indexedMovies
-      .map((movie) => movie.year)
+      .flatMap((movie) => movie.year)
       .sort((a, b) => Number(b) - Number(a)),
   ),
 ]);
@@ -45,10 +38,6 @@ const filteredMovies = computed(() => {
 
   return indexedMovies
     .filter((movie) => {
-      const matchesGenre =
-        selectedGenre.value === "All" ||
-        movie.genre === selectedGenre.value;
-
       const matchesYear =
         selectedYear.value === "All" ||
         String(movie.year) === String(selectedYear.value);
@@ -56,7 +45,7 @@ const filteredMovies = computed(() => {
       const matchesTitle =
         !query || movie.searchTitle.includes(query);
 
-      return matchesGenre && matchesYear && matchesTitle;
+      return matchesYear && matchesTitle;
     })
     .sort((a, b) => {
       const dateA = Date.parse(a.updated ?? "") || 0;
@@ -94,22 +83,6 @@ function closeDetails() {
           placeholder="Search titles…"
           class="min-w-0 w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-panel)] px-2 py-3 text-sm text-[var(--color-text)] outline-none placeholder:text-[var(--color-muted)] focus:border-[var(--color-accent)] sm:px-4"
         />
-      </label>
-
-      <label class="min-w-0">
-        <span class="sr-only">Filter by genre</span>
-        <select
-          v-model="selectedGenre"
-          class="min-w-0 w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-panel)] px-2 py-3 text-sm text-[var(--color-text)] sm:px-4"
-        >
-          <option
-            v-for="genre in genres"
-            :key="genre"
-            :value="genre"
-          >
-            {{ genre === "All" ? "All genres" : genre }}
-          </option>
-        </select>
       </label>
 
       <label class="min-w-0">
@@ -193,7 +166,6 @@ function closeDetails() {
               >
                 {{ selectedMovie.name }}
               </h2>
-
               <p
                 class="mt-2 text-sm text-[var(--color-muted)]"
               >
@@ -203,6 +175,21 @@ function closeDetails() {
                   ★ {{ selectedMovie.rating }}
                 </span>
               </p>
+              <p class="mt-2 text-sm text-[var(--p-text)]">
+                Cast:
+                <span
+                  class="text-[var(--color-muted)]"
+                >
+                  {{ selectedMovie.cast.join() }}
+                </span>
+              </p>
+              <p class="mt-2 text-sm text-[var(--p-text)]">
+                Director:
+                <span class="text-[var(--color-muted)]">
+                  {{ selectedMovie.director }} ·
+                </span>
+              </p>
+
               <p
                 class="mt-2 text-md text-[var(--color-muted)]"
               >
